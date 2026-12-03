@@ -367,7 +367,7 @@ footer{padding-bottom:100px}}
 <div class="kick"><b>Результати учнів</b><span>/ реальні відгуки</span></div>
 <div class="reshead">
 <h2 class="t sec-title">Їхні бали — <span class="gt2">найкращий аргумент</span></h2>
-<p class="lead">Не обіцянки, а результати: бали до і після, вступи та гранти. Подивись, як проходили підготовку учні — і що змінилося.</p>
+<p class="lead">Не обіцянки, а реальні історії: вступи, гранти і відгуки учнів їхніми словами.</p>
 </div>
 <div class="rstats" id="rstats"></div>
 <div class="cases" id="cases"></div>
@@ -752,13 +752,17 @@ document.querySelectorAll("[data-soc]").forEach(box => {
 const RESULT_STATS = [
  {n:"Notre Dame", t:"Дарина вступила з повним грантом"}
 ];
-const CASES = [];
+const CASES = [
+ {name:"Анастасія", tag:"менторство IELTS · міні-група", quote:"Мені подобається формат навчання. Заняття проходять у невеликих групах, і це дає можливість не просто слухати, а й активно взаємодіяти та практикуватися. Дуже ціную, що є записи занять — у мене насичений графік, і іноді пари накладаються з нашим навчанням. <br><br>Дуже корисними є практичні поради щодо формату IELTS: які конструкції, слова та граматику варто використовувати в різних ситуаціях. Особливо це допомагає у Speaking та Writing. <br><br>Ще однією причиною, чому я обрала саме тебе, є те, що ти сама складала IELTS і маєш власний досвід підготовки, тому можеш підказати, на що варто звернути увагу та на чому можна втратити бали."},
+ {name:"Hrystyna", tag:"навчається майже рік", quote:"I've been studying with Katya for almost a year and I really like her methods and how she explains information to each student. Her lessons are always full of interesting tasks. I've noticed my progress in two weeks after starting my lessons. At first I felt more fluent in my speaking and listening skills, then in my tests and writing. Her lessons helped me A LOT, like a lot-A LOT. So, if you, like me, need help with English, I recommend you try studying with Katya."},
+ {name:"Лєна", tag:"підготовка до IELTS", quote:"Дуже подобається наше навчання, тому полюбила англійську трішечки більше. Зручний формат, особливо, що є записи усіх уроків та купа допоміжних файлів із гарно структурованим матеріалом. <br><br>Точно раджу підготовку саме з тобою, тому що покроково відчуваю прогрес у розумінні англійської та виконанні усіх завдань, і найголовніше, що уроки і пояснення дійсно цікаві ❤️"}
+];
 const VIDEO_REVIEWS = [];
 const SCREENSHOTS = [];
 document.getElementById("rstats").innerHTML = RESULT_STATS.map(x => `<div class="rstat reveal"><b class="gt2">${x.n}</b><span>${x.t}</span></div>`).join("");
 document.getElementById("cases").innerHTML = CASES.map(c => `<article class="case reveal">
   <div class="who"><div class="ava">${c.photo ? `<img src="${c.photo}" alt="${c.name}">` : c.name.replace(/[\[\]]/g,"").slice(0,1)}</div><div><b>${c.name}</b><span>${c.tag}</span></div></div>
-  <div class="ba"><div><small>було</small><span class="from">${c.from}</span></div><span class="arrow">→</span><div><small>стало</small><span class="to gt">${c.to}</span></div><span class="time">${c.time}</span></div>
+  ${c.from?`<div class="ba"><div><small>було</small><span class="from">${c.from}</span></div><span class="arrow">→</span><div><small>стало</small><span class="to gt">${c.to}</span></div><span class="time">${c.time}</span></div>`:""}
   <blockquote>${c.quote}</blockquote></article>`).join("");
 document.getElementById("vids").innerHTML = VIDEO_REVIEWS.map(v => `<div class="vid">${v.video
   ? `<video src="${v.video}" controls playsinline preload="metadata"></video>`
