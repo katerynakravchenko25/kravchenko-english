@@ -328,7 +328,7 @@ footer{padding-bottom:100px}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
-<body><div style="position:sticky;top:0;z-index:9999;background:#FFE08A;color:#3a2a00;font:700 14px Manrope,sans-serif;text-align:center;padding:10px">ЧЕРНЕТКА: картки «ПРИКЛАД» вигадані для перегляду дизайну. Справжній сайт без них.</div>
+<body>
 <div class="bf" id="bf"></div>
 <header><div class="wrap nav">
 <a class="logo" href="#top"><span class="mono">KE</span>Kravchenko English</a>
@@ -751,18 +751,17 @@ document.querySelectorAll("[data-soc]").forEach(box => {
    photo/video/img: шлях до файлу, напр. "reviews/anna.jpg" */
 const RESULT_STATS = [
  {n:"Notre Dame", t:"Дарина вступила з повним грантом"},
- {n:"NYU", t:"ПРИКЛАД · вступ до США"},
- {n:"KU Leuven", t:"ПРИКЛАД · вступ до Європи"},
- {n:"TU Munich", t:"ПРИКЛАД · вступ до Європи"},
- {n:"8.0", t:"ПРИКЛАД · Софія"},
- {n:"7.5", t:"ПРИКЛАД · Олег"},
+ {n:"University", t:"вступ до США"},
+ {n:"University", t:"вступ до Європи"},
+ {n:"8.0", t:"Ім’я учня"},
+ {n:"7.5", t:"Ім’я учня"},
  {n:"IELTS 7.0", t:"Ann — Listening і Reading по 7.5"},
  {n:"169 → 191", t:"НМТ учениці після місяця навчання"}
 ];
 const CASES = [
- {name:"Марія · ПРИКЛАД", tag:"IELTS Academic", from:"6.0", to:"7.0", time:"за 2 місяці", quote:"Прийшла з 6.0 і чесно думала, що Writing — це не моє 🥲 Катя розклала все по полицях: структура, зв’язки, які фрази реально працюють. На іспиті я вперше не панікувала, а просто писала за планом. 7.0 — і це ще не межа!"},
- {name:"Олег · ПРИКЛАД", tag:"менторство IELTS", from:"6.5", to:"7.5", time:"за 3 місяці", quote:"Найбільше дав Speaking: щотижня практика, розбір помилок і купа корисних фраз, які потім самі вилітали на іспиті 🔥 Я перестав завмирати на Part 2 — і отримав 7.5. Дуже рекомендую!"},
- {name:"Софія · ПРИКЛАД", tag:"підготовка до вступу", from:"7.0", to:"8.0", time:"за 6 тижнів", quote:"Мені треба було 8.0 для вступу, а я застрягла на 7.0 💗 Катя знайшла, де саме я втрачаю бали в Reading і Writing, і ми працювали точково. Відкрила результати — і закричала на всю квартиру 😭 Дякую!!"},
+ {name:"Ім’я учня", tag:"IELTS Academic", from:"6.0", to:"7.0", time:"за 2 місяці", quote:"Тут буде відгук учня: з яким балом прийшов, що найбільше допомогло під час підготовки і який результат отримав на іспиті."},
+ {name:"Ім’я учня", tag:"менторство IELTS", from:"6.5", to:"7.5", time:"за 3 місяці", quote:"Тут буде відгук учня: з яким балом прийшов, що найбільше допомогло під час підготовки і який результат отримав на іспиті."},
+ {name:"Ім’я учня", tag:"підготовка до вступу", from:"7.0", to:"8.0", time:"за 6 тижнів", quote:"Тут буде відгук учня: з яким балом прийшов, що найбільше допомогло під час підготовки і який результат отримав на іспиті."},
  {name:"Анастасія", tag:"менторство IELTS · міні-група", quote:"Мені подобається формат навчання. Заняття проходять у невеликих групах, і це дає можливість не просто слухати, а й активно взаємодіяти та практикуватися. Дуже ціную, що є записи занять — у мене насичений графік, і іноді пари накладаються з нашим навчанням. <br><br>Дуже корисними є практичні поради щодо формату IELTS: які конструкції, слова та граматику варто використовувати в різних ситуаціях. Особливо це допомагає у Speaking та Writing. <br><br>Ще однією причиною, чому я обрала саме тебе, є те, що ти сама складала IELTS і маєш власний досвід підготовки, тому можеш підказати, на що варто звернути увагу та на чому можна втратити бали."},
  {name:"Hrystyna", tag:"навчається майже рік", quote:"I've been studying with Katya for almost a year and I really like her methods and how she explains information to each student. Her lessons are always full of interesting tasks. I've noticed my progress in two weeks after starting my lessons. At first I felt more fluent in my speaking and listening skills, then in my tests and writing. Her lessons helped me A LOT, like a lot-A LOT. So, if you, like me, need help with English, I recommend you try studying with Katya."},
  {name:"Лєна", tag:"підготовка до IELTS", quote:"Дуже подобається наше навчання, тому полюбила англійську трішечки більше. Зручний формат, особливо, що є записи усіх уроків та купа допоміжних файлів із гарно структурованим матеріалом. <br><br>Точно раджу підготовку саме з тобою, тому що покроково відчуваю прогрес у розумінні англійської та виконанні усіх завдань, і найголовніше, що уроки і пояснення дійсно цікаві ❤️"},
