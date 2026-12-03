@@ -626,7 +626,7 @@ const TARIFFS = [
 const tariffHTML = () => `<div class="tars">${TARIFFS.map(t=>`<div class="tar${t.hot?" hot":""}">
   <div class="th"><b>${t.name}</b><span>${t.tag}</span></div><p>${t.desc}</p>
   <ul>${t.items.map(i=>`<li>${i}</li>`).join("")}</ul>
-  <a class="btn ${t.hot?"rose":"ghost"}" href="${TG}" target="_blank" rel="noopener">Забронювати місце</a></div>`).join("")}</div>
+  <a class="btn ${t.hot?"rose":"ghost"}" href="${TG}?text=${encodeURIComponent("Привіт! Хочу забронювати місце в менторстві IELTS, тариф «"+t.name+"» 🤍")}" target="_blank" rel="noopener">Забронювати місце</a></div>`).join("")}</div>
   <p class="tnote">Ціну, вільні місця й оплату частинами уточнюй в особистих: напиши <b>«МЕНТОРСТВО»</b> → <a href="${TG}" target="_blank" rel="noopener">@kravchenkoeng</a></p>`;
 
 const COURSES = [
@@ -796,7 +796,7 @@ document.querySelectorAll("[data-scroll]").forEach(b => b.addEventListener("clic
   const sum = parts.reduce((a,k)=>a+priceOf(k),0);
   document.getElementById("save").innerHTML = `<div><span class="badge">вигідніше разом</span><h3 style="margin-top:10px">Full IELTS замість 5 окремих курсів</h3><p>Усі модулі в одній системі — і це значно вигідніше, ніж купувати окремо. Ціни на окремі курси вже підняті, а Full IELTS поки за старою ціною.</p></div>
   <div class="calc">${parts.map(k=>`<div><span>${PRODUCTS[k].name}</span><span>${fmt(priceOf(k))}</span></div>`).join("")}<div class="tot"><span>Окремо</span><span><s>${fmt(sum)}</s></span></div></div>
-  <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;color:#D9BFC8;font-weight:700">Full IELTS</span><span class="big gt2" style="font-size:30px">значно дешевше</span><a class="btn rose" href="${TG}" target="_blank" rel="noopener">Дізнатися ціну</a></div>`;
+  <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;color:#D9BFC8;font-weight:700">Full IELTS</span><span class="big gt2" style="font-size:30px">значно дешевше</span><a class="btn rose" href="${TG}?text=${encodeURIComponent("Привіт! Хочу дізнатися ціну на Full IELTS / менторство IELTS 🤍")}" target="_blank" rel="noopener">Дізнатися ціну</a></div>`;
   document.getElementById("mbarPrice").textContent = "Full IELTS";
   const bar = document.getElementById("mbar");
   addEventListener("scroll", () => bar.classList.toggle("on", scrollY > innerHeight*.9), {passive:true});
@@ -833,7 +833,13 @@ function syncSum(){
   if (!PRODUCTS[k].parts) document.querySelector('input[name=m][value=card]').checked = true;
 }
 sel.addEventListener("change", syncSum);
+const tgMsg = t => TG + "?text=" + encodeURIComponent(t);
 function openBuy(k, parts){
+  const nm = (PRODUCTS[k]||{}).name || k;
+  const txt = k==="trial" ? "Привіт! Хочу записатися на пробний урок за 1 ₴ 🤍"
+    : `Привіт! Хочу придбати курс «${nm}»${parts?" (оплата частинами)":""} 🤍`;
+  sheet.classList.remove("on");
+  window.open(tgMsg(txt), "_blank", "noopener"); return;
   sheet.classList.remove("on");
   sel.value = k; syncSum();
   if (parts) document.querySelector('input[name=m][value=parts]').checked = true;
